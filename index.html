@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEEF Sprint 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14110F;--ink2:#5d5650;--line:#E3DED5;--hueso:#F4F0E8;--rojo:#C8402F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif;font-size:16.5px;line-height:1.5}
+.lg{font-family:"League Gothic",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;font-weight:400}
+img{display:block;max-width:100%}
+a{color:var(--rojo)}
+/* una pieza por página */
+.pg{min-height:100vh;display:grid;grid-template-columns:300px 1fr;border-bottom:1px solid var(--line);break-after:page;background:#fff}
+.izq{padding:52px 36px;border-right:1px solid var(--line)}
+.der{padding:52px 60px 56px;min-width:0}
+.dia{font-family:"League Gothic";text-transform:uppercase;color:var(--rojo);font-size:26px;letter-spacing:.04em}
+.num{font-family:"League Gothic";font-size:210px;line-height:.86;margin:6px 0 4px}
+.mes{font-size:20px;color:var(--ink2)}
+.cod{font-family:"League Gothic";font-size:56px;line-height:1;margin-top:34px}
+.izq .nota{font-size:14px;color:var(--ink2);margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-family:"League Gothic";text-transform:uppercase;font-size:17px;letter-spacing:.06em;padding:3px 10px 2px;border-radius:3px;background:var(--ink);color:#fff}
+.tag.v{background:var(--rojo)}.tag.s{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.tag.f{background:var(--hueso);color:var(--ink)}.tag.pc{background:#fff;color:var(--rojo);border:1.5px dashed var(--rojo)}
+h1{font-family:"League Gothic";text-transform:uppercase;font-weight:400;font-size:58px;line-height:.98;margin-bottom:14px}
+h2{font-family:"League Gothic";text-transform:uppercase;font-weight:400;font-size:26px;letter-spacing:.03em;margin:26px 0 8px}
+.obj{font-size:17.5px;color:var(--ink2);max-width:74ch}
+.obj b{color:var(--ink);font-weight:600}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;margin-top:20px}
+.tri img,.tira img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#111}
+.tira{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:start;margin-top:8px}
+ol.g{list-style:none;counter-reset:g}
+ol.g li{padding:9px 0 9px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+ol.g li.a{color:var(--ink2)}
+ol.g li.a::before{content:"Imagen y sonido";display:block;font-family:"League Gothic";text-transform:uppercase;font-size:14px;letter-spacing:.08em;color:var(--ink)}
+ol.g li.vo::before{content:"Voz";display:block;font-family:"League Gothic";text-transform:uppercase;font-size:14px;letter-spacing:.08em;color:var(--rojo)}
+ol.g li.d{display:grid;grid-template-columns:26px 1fr}
+ol.g li.d .who{font-family:"League Gothic";color:var(--rojo);font-weight:400}
+.refs{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;margin-top:6px}.refs .tri{flex:0 1 560px}.vref{flex:0 1 250px}
+.dato{font-size:14px;color:var(--ink2);margin-top:8px}
+video{width:100%;max-width:250px;border-radius:8px;background:#000;display:block}
+/* bocetos */
+.boc{position:relative;overflow:hidden;border-radius:8px;background:#111;color:#fff}
+.boc img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.boc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 48%,rgba(0,0,0,.82))}
+.boc .tx{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 20px;z-index:2}
+.boc .tx b{font-family:"League Gothic";text-transform:uppercase;font-weight:400;font-size:40px;line-height:.95;display:block}
+.boc .tx span{font-size:14px;display:block;margin-top:6px;line-height:1.25}
+.boc .mk{position:absolute;top:14px;right:16px;z-index:2;font-family:"League Gothic";font-size:20px;letter-spacing:.06em}
+.boc .pie{position:absolute;top:14px;left:16px;z-index:2;font-size:13px;opacity:.9}
+.b45{aspect-ratio:4/5;width:100%;max-width:340px}.b916{aspect-ratio:9/16;width:100%;max-width:262px}
+.par{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.txt{border-left:3px solid var(--rojo);padding:4px 0 4px 16px;margin-top:6px;font-size:18px;max-width:60ch}
+.txt p+p{margin-top:8px}
+.precio s{color:var(--ink2)}
+/* portada */
+.portada{min-height:100vh;display:grid;grid-template-rows:1fr auto;padding:56px 60px;border-bottom:1px solid var(--line);break-after:page}
+.portada .t{align-self:center}
+.portada .t .k{font-family:"League Gothic";text-transform:uppercase;color:var(--rojo);font-size:28px;letter-spacing:.08em}
+.portada h1{font-size:clamp(120px,21vw,300px);line-height:.82;margin:8px 0 18px}
+.portada p{font-size:22px;color:var(--ink2);max-width:40ch}
+.fotos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:40px}
+.fotos img{aspect-ratio:1;object-fit:cover;border-radius:6px;width:100%}
+/* página de contenidos */
+.plana{min-height:100vh;padding:56px 60px;border-bottom:1px solid var(--line);break-after:page}
+.plana>h1{font-size:74px}
+.plana>.lead{font-size:19px;color:var(--ink2);max-width:66ch;margin-bottom:26px}
+.tipos{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.tipo{border-top:1px solid var(--ink);padding:18px 0 22px;display:grid;grid-template-columns:64px 1fr;gap:6px}
+.tipo .n{font-family:"League Gothic";font-size:60px;line-height:.9;color:var(--rojo)}
+.tipo h3{font-family:"League Gothic";text-transform:uppercase;font-weight:400;font-size:34px;line-height:1}
+.tipo .c{color:var(--ink2);font-size:14.5px;margin:2px 0 8px}
+.tipo p{font-size:16px}.tipo p b{font-weight:600;color:var(--rojo)}
+/* calendario */
+.calw{display:grid;grid-template-columns:270px 1fr;gap:40px;align-items:start}
+.tot div{border-top:1px solid var(--line);padding:12px 0}
+.tot b{font-family:"League Gothic";font-weight:400;font-size:46px;line-height:1;margin-right:8px}
+.tot span{font-size:18px}.tot small{display:block;font-size:13.5px;color:var(--ink2)}
+.ley{display:flex;flex-wrap:wrap;gap:12px;font-size:13.5px;margin-top:14px}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-family:"League Gothic";font-size:18px;letter-spacing:.06em;padding:0 4px}
+.cal .c{background:var(--hueso);border-radius:6px;min-height:112px;padding:7px 7px 9px}
+.cal .c.s1{background:#fff;border:1px dashed #b9b2a6}
+.cal .c .n{font-family:"League Gothic";font-size:24px;line-height:1}
+.cal .c .n em{font-style:normal;font-size:13px;color:var(--rojo);letter-spacing:.06em;margin-left:5px}
+.chip{display:block;font-size:12px;line-height:1.15;padding:4px 6px;border-radius:3px;margin-top:4px;text-decoration:none;color:#fff;background:var(--ink)}
+.chip.vd{background:var(--rojo)}.chip.sy{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.chip.ds{background:transparent;color:var(--ink2);padding:2px 0;font-style:italic}
+.chip.ya{background:#8a8279}
+.sep{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:56px 60px;border-bottom:1px solid var(--line);break-after:page;background:var(--ink);color:#fff}
+.sep .k{font-family:"League Gothic";color:var(--rojo);font-size:26px;letter-spacing:.08em;text-transform:uppercase}
+.sep h1{font-size:clamp(80px,12vw,170px);margin:4px 0 12px}
+.sep p{font-size:19px;max-width:60ch;color:#d9d3c8}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"League Gothic";font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:16px}
+@media (max-width:900px){
+ .pg{grid-template-columns:1fr}.izq{border-right:0;border-bottom:1px solid var(--line);padding:28px 22px}.num{font-size:120px}
+ .der,.plana,.portada,.sep{padding:28px 22px}.cols,.calw,.tipos{grid-template-columns:1fr}.cal{font-size:12px}.cal .c{min-height:80px;padding:4px}
+ .chip{font-size:10px;padding:2px 3px}.fotos{grid-template-columns:repeat(3,1fr)}h1{font-size:44px}
+}
+@media print{.pg,.plana,.portada,.sep{min-height:auto}video{display:none}}
+</style>
+</head>
+<body>
+
+<section class="portada">
+ <div class="t">
+  <div class="k">Beef Taller Cocina Abierta</div>
+  <h1>BEEF<br>Sprint 2</h1>
+  <p>Calendario tentativo de publicaciones y cada pieza con su texto, una por página. Del 15 de diciembre de 2026 al 15 de enero de 2027.</p>
+ </div>
+ <div class="fotos">
+  <img src="img/picana.jpg" alt="Picaña americana"><img src="img/cortes-cocinero.jpg" alt="El cocinero con un corte crudo"><img src="img/lomo-rappi.jpg" alt="Lomo saltado"><img src="img/corte.jpg" alt="Corte a la parrilla"><img src="img/braseada.jpg" alt="Carne braseada"><img src="img/bife-tagliatelle.jpg" alt="Bife con tagliatelle">
+ </div>
+</section>
+
+<section class="plana" id="contenidos">
+ <h1>Qué contenidos van y por qué</h1>
+ <p class="lead">Todo sale del plan comercial. Hay dos grupos: el contenido de marca, que va al perfil, y el contenido promocional, que va como anuncio en Meta.</p>
+ <div class="tipos">
+  <div class="tipo"><div class="n">1</div><div><h3>Videos de marca</h3><div class="c">12 videos · van al perfil</div><p>Son los videos que ya tenemos proyectados. <b>Objetivo: posicionamiento.</b> Que quien no conoce Beef Taller sepa qué es: una barra con cocina abierta, cortes a la parrilla y platos que se cocinan al momento. Se miden por vistas e interacción en redes.</p></div></div>
+  <div class="tipo"><div class="n">2</div><div><h3>Posts de marca</h3><div class="c">6 posts · van al perfil</div><p><b>Objetivo: posicionamiento e interacción en redes.</b> Muestran los cortes y los platos, y llevan siempre la dirección y el horario para que quien entra al perfil sepa dónde estamos. Dos son de saludo: Navidad y Año Nuevo.</p></div></div>
+  <div class="tipo"><div class="n">3</div><div><h3>Stories</h3><div class="c">12 stories + la de los lunes</div><p>Son anuncios informativos: qué corte hay esta semana, cómo llegar, el horario, que los lunes descansamos y cómo pedir. <b>Objetivo: informar</b> a quien ya nos sigue.</p></div></div>
+  <div class="tipo"><div class="n">4</div><div><h3>Videos promocionales</h3><div class="c">1 por cada promoción confirmada · por confirmar</div><p>Se hacen solo para las promociones que se confirmen. Reutilizan material que ya existe, con una voz en off. Van como anuncio en Meta. <b>Objetivo: potenciar las visitas y el consumo en el local.</b></p></div></div>
+  <div class="tipo"><div class="n">5</div><div><h3>Piezas gráficas promocionales</h3><div class="c">1 por cada promoción confirmada · por confirmar</div><p>Un post que anuncia la promoción, armado con fotos que ya tenemos. Va como anuncio en Meta, junto con su video. <b>Objetivo: potenciar las visitas y el consumo en el local.</b> No va al perfil, a menos que se decida lo contrario.</p></div></div>
+  <div class="tipo"><div class="n">+</div><div><h3>Del 15 al 18 de diciembre</h3><div class="c">piezas del Sprint 1</div><p>Antes de empezar con lo nuevo, esa semana se publican las piezas del Sprint 1 que faltan publicar y que ya han sido enviadas por el grupo para aprobación.</p></div></div>
+ </div>
+</section>
+
+<section class="plana" id="calendario">
+ <h1>Calendario tentativo</h1>
+ <div class="calw">
+  <div>
+   <p style="font-size:21px;color:var(--ink2);margin-bottom:14px">15 dic 2026 – 15 ene 2027</p>
+   <div class="tot">
+    <div><b>12</b><span>videos</span><small>martes, jueves y sábado, desde el 22 de diciembre</small></div>
+    <div><b>6</b><span>posts</span><small>uno cada miércoles, más Navidad y Año Nuevo</small></div>
+    <div><b>12</b><span>stories</span><small>más «Hoy descansamos» cada lunes</small></div>
+    <div><span>Sprint 1</span><small>del 15 al 18 de diciembre: las piezas que faltan publicar, ya enviadas por el grupo para aprobación</small></div>
+   </div>
+   <div class="ley"><span><i style="background:var(--rojo)"></i>Video</span><span><i style="background:var(--ink)"></i>Post</span><span><i style="border:1px solid var(--ink)"></i>Story</span><span><i style="background:#8a8279"></i>Sprint 1</span></div>
+   <p class="dato" style="margin-top:14px">Toca una pieza para ir a su página. Las piezas promocionales no tienen fecha: salen cuando se confirme cada promoción.</p>
+   <p class="dato">Falta confirmar si el local atiende el 24, 25 y 31 de diciembre y el 1 de enero.</p>
+  </div>
+  <div class="cal" id="cal"></div>
+ </div>
+</section>
+
+<section class="pg" id="s1">
+ <div class="izq"><div class="dia">Martes a viernes</div><div class="num" style="font-size:130px;margin-top:14px">15–18</div><div class="mes">diciembre 2026</div><div class="cod">Sprint 1</div></div>
+ <div class="der">
+  <div class="tags"><span class="tag" style="background:#8a8279">Sprint 1</span></div>
+  <h1>Piezas del Sprint 1 que faltan publicar</h1>
+  <p class="obj">Del martes 15 al viernes 18 de diciembre se publican las piezas del Sprint 1 que faltan publicar y que ya han sido enviadas por el grupo para aprobación. El contenido del Sprint 2 empieza el lunes 21.</p>
+ </div>
+</section>
+
+<section class="sep"><div class="k">Contenido de marca · 1</div><h1>Videos</h1><p>12 videos, uno por página, con su fecha, formato, objetivo, guion y referencias visuales. Las referencias son tomas del primer rodaje; muestran cómo se verá cada toma.</p></section>
+<div id="videos"></div>
+<section class="sep"><div class="k">Contenido de marca · 2</div><h1>Posts</h1><p>6 posts, uno por página, incluidos los saludos de Navidad y Año Nuevo. Se usarán fotografías nuevas; las que aparecen aquí son solo referencias.</p></section>
+<div id="posts"></div>
+<section class="sep"><div class="k">Contenido de marca · 3</div><h1>Stories</h1><p>12 stories y la de los lunes, una por página. Son informativas.</p></section>
+<div id="stories"></div>
+<section class="sep"><div class="k">Contenido promocional · por confirmar</div><h1>Promociones</h1><p>Cada promoción tiene un video y una pieza gráfica. Solo se producen las de las promociones que se confirmen. Van como anuncio en Meta para potenciar las visitas y el consumo en el local.</p></section>
+<div id="promos"></div>
+
+<script>
+const vid=[
+ ["V1","mar 15 dic","La orden","Filete de pechuga a la parrilla","Que quien no conoce Beef Taller vea que cada plato se cocina al momento, frente a la barra, y se antoje del filete de pechuga a la parrilla de la carta, jugoso por dentro, como una opción para el almuerzo.",[
+  "a|Suena la campanita del pase.",
+  "v|Cocina: «Sale una pechuga a la parrilla.»",
+  "a|Zoom al ticket: BARRA · 1 PECHUGA A LA PARRILLA · PAPAS FRITAS · ENSALADA.",
+  "a|Los ingredientes y la preparación, sin narración, con el sonido de la cocina: la pechuga cruda, la marinada con aceite de oliva, tomillo, ajo y limón, la parrilla, la vuelta con la pinza, el corte que muestra que está jugosa, las papas fritas, la ensalada y el emplatado.",
+  "v|A la mitad, desde la cocina: «A la gente le encanta este plato.»",
+  "a|Cierra con un ticket sobre la barra: «Ven a probarlo a Beef Taller», con dirección, horario y redes. Outro de Beef Taller."]],
+ ["V2","jue 17 dic","Pantalla dividida","Picaña americana","Que se entienda el formato del local: comes en una barra, a un metro de la parrilla, sin mantel ni ceremonia, y que la picaña americana se vea como un corte para cualquier día, no solo para una ocasión.",[
+  "a|Arriba, todo el video: la picaña cruda, la parrilla y la llama, el corte y el cocinero que la sirve.",
+  "a|Abajo, todo el video: la persona que recibe la picaña y la come. Sonido real.",
+  "v|Al final, el cocinero: «Picaña americana. Buen provecho.»",
+  "a|Outro de Beef Taller."]],
+ ["V3","sáb 19 dic","Llamada","«¿Ya lanzaron el anuncio?»","Anunciar el Corte para dos para que vengan acompañados esa misma semana, y de paso mostrar los cortes de la carta para que vuelvan.",[
+  "a|Un segundo de tono de llamada. A es la dueña; B, alguien de la agencia. Debajo, el sonido de la cocina.",
+  "d|A|Oye, ¿ya lanzaron el anuncio de este mes?",
+  "d|B|¿Cuál anuncio?",
+  "d|A|El Corte para dos: dos cortes de carne y dos bebidas a un solo precio.",
+  "d|B|¿Estás segura?",
+  "d|A|Sí, esta temporada es para compartir, pues.",
+  "d|B|Ok, ¿algo más?",
+  "d|A|Sí, que de paso se enamoren de nuestros cortes: tenemos picaña, bife con tagliatelle, lomo saltado…",
+  "d|B|Suena bien.",
+  "d|A|Más bien, ¿no te quieres venir a cenar?",
+  "d|B|Pero es martes.",
+  "d|A|Por eso. Para comerte un buen corte de carne, cualquier fecha puede ser especial.",
+  "a|Imagen: los cortes en la parrilla, la llamarada, la picaña, el bife con tagliatelle y el lomo saltado. Outro de Beef Taller."]],
+ ["V4","dom 20 dic","Plato favorito","Tallarín saltado","Ponerle cara a quien cocina: que la gente conozca al equipo y reciba una recomendación sincera del tallarín saltado, para que lo pida la próxima vez.",[
+  "a|A pregunta fuera de cuadro; B es el cocinero.",
+  "d|A|¿Cuál es tu plato favorito?",
+  "d|B|Me quedo con el tallarín saltado. Aquí en Beef Taller la especialidad son las carnes, y este tallarín viene con lomo fino en cubos grandes, con una cocción perfecta.",
+  "d|A|¿Cómo sabes que es perfecta?",
+  "d|B|Porque lo preparo yo. (Se ríe.) Se me hace agua la boca. Lo recomiendo a todo el mundo.",
+  "a|Imagen: el cocinero responde en la cocina, el wok y la llamarada, el tallarín al wok, él lo emplata y el plato terminado. Outro de Beef Taller."]],
+ ["V5","mar 22 dic","Educativo","Bife nacional engorde con tagliatelle a la crema","Presentar el bife nacional de engorde con tagliatelle a la crema: qué corte es, cuánto pesa y cómo se prepara, para que quien busca un almuerzo de carne lo pida.",[
+  "v|Chef: «Este es un bife nacional de engorde de 300 gramos. Te voy a mostrar cómo lo preparamos en Beef Taller.»",
+  "v|Chef: cómo va a la parrilla y cómo se sirve con el tagliatelle a la crema en salsa de la casa, a base de champiñones, con un toque de ajo y un punto de blue cheese y parmesano (el texto lo confirmamos con la cocina).",
+  "a|Imagen: el bife crudo, la parrilla, el sellado, el tagliatelle a la crema en la sartén, el emplatado y el plato que llega a la barra. Outro de Beef Taller."]],
+ ["V6","jue 24 dic","La orden","Lomo saltado Beef Taller","Antojar el lomo saltado, el plato prioritario, y recordar que también se pide por Rappi para comerlo en casa.",[
+  "a|Suena la campanita del pase.",
+  "v|Cocina: «Sale un lomo saltado.»",
+  "a|Zoom al ticket: 1 LOMO SALTADO BEEF TALLER · LOMO FINO 190 GR.",
+  "a|Los ingredientes y la preparación, con el sonido del wok: el lomo fino crudo, el wok, la llamarada, la cebolla y el tomate, las papas, el arroz con choclo y el emplatado.",
+  "v|A la mitad, el cliente desde la barra: «¡Bien salteado, eh!»",
+  "a|Cierra con el ticket sobre la barra y el outro de Beef Taller, con Rappi."]],
+ ["V7","sáb 26 dic","Llamada","«¿Salimos a cenar hoy?»","Poner a Beef Taller como plan para una noche cualquiera de semana: se llega sin reservar, se come en la barra o se recoge para llevar.",[
+  "a|Un segundo de tono de llamada. A es él; B, ella.",
+  "d|A|¿Salimos a cenar hoy?",
+  "d|B|¿Hoy?",
+  "d|A|Sí. Han abierto un restaurante de carnes en Surquillo, se llama Beef Taller.",
+  "d|B|Ya, pero hay que reservar.",
+  "d|A|No. Llegas, te sientas en la barra y ahí ya pides todo.",
+  "d|B|Ay, pero acabo de salir del gimnasio.",
+  "d|A|Dale, no seas tímida. Ahí te recojo.",
+  "a|Imagen: la fachada con el letrero de noche, la barra con gente, la carne que sale de la parrilla, el corte y dos platos que llegan a la barra. Música tipo jazz. Outro de Beef Taller."]],
+ ["V8","mar 29 dic","Educativo","Pepper steak","Que quien ve el video sepa qué es el pepper steak (bife ancho nacional de 400 gr, salsa de pimienta y puré cremoso) y lo pida en su próxima visita.",[
+  "v|Chef: «Este es un bife ancho nacional de cuatrocientos gramos. Con él hacemos un pepper steak espectacular. Te enseño cómo lo hacemos.»",
+  "a|Imagen: el bife crudo, el sellado en la parrilla, la salsa de pimienta en la sartén, la salsa que cae sobre el bife, el puré cremoso y el plato servido. Outro de Beef Taller."]],
+ ["V9","jue 31 dic","Pantalla dividida","Beef Taller Burger","Mostrar la Beef Taller Burger desde la parrilla hasta el primer mordisco, para que se reconozca como la hamburguesa de la casa y la pidan en la barra o por Rappi.",[
+  "a|Arriba, todo el video: la carne a la parrilla, el blue cheese, el armado y la hamburguesa servida.",
+  "a|Abajo, todo el video: la persona que la come. Sonido real de la parrilla.",
+  "a|Outro de Beef Taller."]],
+ ["V10","sáb 2 ene","Plato favorito","Carne braseada en vino tinto","Presentar al segundo cocinero y hacer conocida la carne braseada en vino tinto como una cena para un día normal, después de la oficina.",[
+  "a|A pregunta fuera de cuadro; B es el cocinero.",
+  "d|A|¿Cuál es tu carne favorita?",
+  "d|B|La carne de res braseada en vino tinto. La cocinamos ocho horas, hasta que queda tan tierna que se deshace con la cuchara.",
+  "d|A|¿Y sale bastante?",
+  "d|B|Es de los platos que más piden. Parece fancy, pero es una cena para un día normal, en el que sales de la oficina y quieres comer algo con una explosión de sabor.",
+  "a|Imagen: el cocinero responde, la braseada en su salsa, la cuchara que la desmenuza, el puré y él la sirve. Outro de Beef Taller."]],
+ ["V11","mar 5 ene","La orden","Una clásica y una Beef Taller","Recordar las dos hamburguesas, la clásica y la Beef Taller, y con el final de «eran para llevar» contar que también se pueden recoger.",[
+  "a|Suena la campanita del pase.",
+  "v|Cocina: «Salen una clásica y una Beef Taller.»",
+  "a|Zoom al ticket: 1 CLÁSICA · 1 BEEF TALLER BURGER.",
+  "a|La preparación de la clásica: el brioche, la salsa secreta, la cebolla blanca, la carne de molienda diaria a la parrilla, el queso y el armado.",
+  "v|A la mitad, el cocinero: «Ahora toca armar la especial de la casa.»",
+  "a|La Beef Taller: salsa blue cheese, champiñones, cebolla caramelizada y tocino horneado.",
+  "a|Final: plano desde arriba de las dos hamburguesas que llegan a la barra.",
+  "v|Desde la barra: «Oye, pero eran para llevar.»",
+  "a|El cocinero las envuelve. Ticket final sobre la barra y outro de Beef Taller."]],
+ ["V12","jue 7 ene","Llamada","«Tengo un antojo de carne»","Llevar el almuerzo de semana a Beef Taller: que quien trabaja cerca y no sabe qué almorzar sepa que hay una barra de carnes sin reserva, a pocos minutos.",[
+  "a|Hora del almuerzo. Un segundo de tono de llamada. A es la que tiene antojo, vestida de oficina; B, quien conoce el lugar.",
+  "d|A|Tengo un antojo de carne terrible, pero no sé qué vamos a almorzar hoy día.",
+  "d|B|¿Una picaña?",
+  "d|A|Buenazo, pero no… algo más.",
+  "d|B|¿Una hamburguesa? Pura carne.",
+  "d|A|No, quiero algo más jugoso. La hamburguesa es jugosa, pero no tanto como un bife.",
+  "d|B|Ah, ya, yo conozco un lugar. Está aquí cerca nomás.",
+  "d|A|¿Sí?",
+  "d|B|Sí, y lo mejor es que no tienes que reservar.",
+  "d|A|¿Es un restaurante?",
+  "d|B|No, es mejor. Es una barra con cocina abierta, ves cómo te preparan todo. Tienen los mejores cortes que he probado hasta ahora.",
+  "d|B|Y si quieres algo distinto, tienen un filete de pechuga a la parrilla con papas fritas y ensalada.",
+  "d|A|Bueno, vamos. Oye, por si acaso, todavía no sé qué voy a pedir.",
+  "a|Imagen: la persona de oficina con el celular, la picaña, la hamburguesa, el bife en la parrilla y el corte, el filete de pechuga a la parrilla y la barra. Outro de Beef Taller."]]
+];
+// fechas nuevas de los videos (desde el martes 22-dic). V3 va primero porque la llamada pasa un martes.
+const FV={V3:"2026-12-22",V1:"2026-12-24",V2:"2026-12-26",V4:"2026-12-29",V5:"2026-12-31",V6:"2027-01-02",V7:"2027-01-05",V8:"2027-01-07",V9:"2027-01-09",V10:"2027-01-12",V11:"2027-01-14",V12:"2027-01-15"};
+const posts=[
+ ["P1","2026-12-23","Post","El corte de la semana","picana.jpg","El corte de la semana","Escríbenos para saber qué tenemos para ti esta semana.",
+  ["EL CORTE DE LA SEMANA","Escríbenos para saber qué tenemos para ti esta semana en Beef Taller.","Abajo: Jr. Manuel Irribarren 571 · Surquillo. Martes a domingo, de 12 a 10 pm."],
+  "Que la gente escriba para preguntar por el corte de la semana y tenga un motivo para venir."],
+ ["P2","2026-12-25","Imagen","Feliz Navidad","bife-tagliatelle.jpg","Feliz Navidad","De parte de todo el equipo de Beef Taller.",
+  ["FELIZ NAVIDAD","De parte de todo el equipo de Beef Taller.","Una sola imagen, con el logo arriba."],
+  "Saludar por Navidad a quienes nos siguen. Es un post de saludo, sin promoción."],
+ ["P3","2026-12-30","Post","Ven acompañado","corte.jpg","Corte para dos","Dos cortes a elegir y dos bebidas.",
+  ["CORTE PARA DOS","Dos cortes a elegir y dos bebidas.","Escríbenos y te mandamos toda la información.","Abajo: dirección y horario."],
+  "Invitar a venir de a dos. No lleva precio: el precio va solo en los anuncios."],
+ ["P4","2027-01-01","Imagen","Feliz Año Nuevo","braseada.jpg","Feliz Año Nuevo","De parte de todo el equipo de Beef Taller.",
+  ["FELIZ AÑO NUEVO","De parte de todo el equipo de Beef Taller.","Una sola imagen, con el logo arriba."],
+  "Saludar por Año Nuevo a quienes nos siguen. Es un post de saludo, sin promoción."],
+ ["P5","2027-01-06","Carrusel","Nuestros cortes","cortes-barra.jpg","Nuestros cortes","Picaña americana · Angus nacional · bife argentino · bife ancho",
+  ["Portada: NUESTROS CORTES, con los cortes crudos.","Una lámina por corte, con su peso y su guarnición: picaña americana, bife ancho Angus nacional, bife ancho argentino y bife ancho, todos de 300 gr.","Cada lámina lleva una línea que explica el corte.","Última lámina: dirección y horario."],
+  "Que se conozcan los cortes de la carta y en qué se diferencian."],
+ ["P6","2027-01-13","Carrusel","Lomo saltado","lomo.jpg","Lomo saltado","Ven a probar nuestro",
+  ["Portada: la foto del lomo, «Ven a probar nuestro» y LOMO SALTADO en grande.","Lámina 2: lomo fino 190 gr · arroz con choclo · papas crujientes.","Abajo: dirección, horario y «Pídelo por Rappi»."],
+  "Antojar el lomo saltado, el plato prioritario. El 15 de diciembre ya salió un carrusel de lomo saltado del Sprint 1: este se puede cambiar por otro plato."]
+];
+const st=[
+ ["S1","2026-12-23","El corte de la semana","picana.jpg","El corte de la semana","Escríbenos para saber qué tenemos para ti esta semana.","Sticker de enlace a WhatsApp. Sale el mismo día que el post."],
+ ["S2","2027-01-08","El corte de la semana · segunda versión","cortes-cocinero.jpg","El corte de la semana","Escríbenos para saber qué tenemos para ti esta semana.","Otra foto, el mismo texto. Sticker de enlace a WhatsApp."],
+ ["S3","2026-12-30","Ven acompañado","corte.jpg","Corte para dos","Dos cortes a elegir y dos bebidas. Escríbenos y te mandamos toda la información.","Sticker de enlace a WhatsApp. Sale el mismo día que el post."],
+ ["S4","2027-01-10","Ven acompañado · segunda versión","bife-tagliatelle.jpg","Corte para dos","Dos cortes a elegir y dos bebidas. Escríbenos y te mandamos toda la información.","Otra foto, el mismo texto. Sticker de enlace a WhatsApp."],
+ ["S5","2026-12-27","Encuesta","cortes-barra.jpg","¿Qué corte pides?","Picaña americana o bife ancho Angus nacional.","Sticker de encuesta con las dos opciones."],
+ ["S6","2027-01-03","Cómo llegar","fachada.jpg","Cómo llegar","Jr. Manuel Irribarren 571 · Surquillo. Martes a domingo, de 12 a 10 pm.","Sticker de ubicación. Foto de la fachada."],
+ ["S7","2027-01-13","Pídelo por Rappi","lomo-rappi.jpg","Pídelo por Rappi","Lomo saltado Beef Taller.","Sticker de enlace a Rappi. Sale el mismo día que el post del lomo."],
+ ["S8","2027-01-06","Nuestros cortes","cortes-cocinero.jpg","Así llegan nuestros cortes","","El cocinero con el corte crudo. Sale el mismo día que el carrusel de cortes."],
+ ["S9","2026-12-26","Un plato · Picaña americana","picana.jpg","Picaña americana","300 gr, a la parrilla, con su guarnición.","Refuerza el video del día."],
+ ["S10","2027-01-07","Un plato · Pepper steak","pepper.jpg","Pepper steak","Bife ancho nacional de 400 gr, salsa de pimienta y puré cremoso.","Refuerza el video del día."],
+ ["S11","2027-01-12","Un plato · Carne braseada en vino tinto","braseada.jpg","Carne braseada en vino tinto","Ocho horas de cocción.","Refuerza el video del día."],
+ ["S12","2026-12-29","Un plato · Tallarín saltado","tallarin.jpg","Tallarín saltado","Con lomo fino en cubos grandes, al wok.","Refuerza el video del día."]
+];
+const promos=[
+ ["PR1","2 cortes + 2 gaseosas","dos cortes de carne a elegir y dos gaseosas","Dos cortes a elegir + dos gaseosas","122.00","97.00","corte.jpg",["V2-1.jpg","V3-2.jpg","V7-3.jpg"],"Los cortes en la parrilla, el corte del bife, dos platos que llegan a la barra y las dos gaseosas."],
+ ["PR2","2 cortes + 2 copas de vino","dos cortes de carne a elegir y dos copas de vino","Dos cortes a elegir + dos copas de vino","134.00","109.00","picana.jpg",["V7-2.jpg","V2-2.jpg","V7-3.jpg"],"Los cortes en la parrilla, el corte del bife, dos platos en la barra y el vino que se sirve en las copas."],
+ ["PR3","2 cortes + 2 cervezas artesanales","dos cortes de carne a elegir y dos cervezas artesanales","Dos cortes a elegir + dos cervezas artesanales","138.00","109.00","cortes-barra.jpg",["V2-1.jpg","V12-2.jpg","V7-3.jpg"],"Los cortes en la parrilla, el corte del bife, dos platos en la barra y las dos cervezas."],
+ ["PR4","2 carnes braseadas en vino tinto + 2 gaseosas","dos carnes braseadas en vino tinto, cocidas ocho horas, y dos gaseosas","Dos carnes braseadas en vino tinto + dos gaseosas","88.00","70.00","braseada.jpg",["V10-1.jpg","V10-2.jpg","V10-3.jpg"],"La braseada en su salsa, la cuchara que la desmenuza, el puré y dos platos servidos."],
+ ["PR5","2 lomos saltados + 2 gaseosas","dos lomos saltados de lomo fino y dos gaseosas","Dos lomos saltados + dos gaseosas","104.00","87.00","lomo-rappi.jpg",["V6-1.jpg","V6-2.jpg","V6-3.jpg"],"El lomo fino, el wok y la llamarada, y dos platos que llegan a la barra."]
+];
+
+const DS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MS=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fd=s=>{const[y,m,d]=s.split("-").map(Number);const x=new Date(y,m-1,d);return{d,dia:DS[x.getDay()],mes:MS[m-1]+" "+y}};
+const izq=(f,cod,nota)=>{const x=fd(f);return `<div class="izq"><div class="dia">${x.dia}</div><div class="num">${x.d}</div><div class="mes">${x.mes}</div><div class="cod">${cod}</div>${nota?`<p class="nota">${nota}</p>`:""}</div>`};
+const $=id=>document.getElementById(id);
+const im=f=>`img/${f}`;
+
+// videos, en orden de publicación
+const orden=Object.keys(FV);
+$("videos").innerHTML=orden.map(c=>{const v=vid.find(x=>x[0]===c);
+ const g=v[5].map(x=>{const p=x.split("|");return p[0]==="d"?`<li class="d"><b class="who">${p[1]}</b><span>${p[2]}</span></li>`:`<li class="${p[0]==="v"?"vo":"a"}">${p[1]}</li>`}).join("");
+ const extra=v[2]==="Llamada"?`<video controls preload="none" poster="img/llamada-2.jpg" src="img/modelo-llamada.mp4"></video><p class="dato">Modelo armado con tomas del primer rodaje y voces de prueba: se ven los platos mientras se escucha la llamada. Las voces finales son de personas reales y el texto es el de esta página.</p>`:
+  v[2]==="Pantalla dividida"?`<p class="dato">Así se verá: arriba, la preparación y el servido; abajo, la persona que lo come.</p>`:"";
+ return `<section class="pg" id="${c}">${izq(FV[c],c)}<div class="der">
+  <div class="tags"><span class="tag v">Video de marca</span><span class="tag f">${v[2]}</span></div>
+  <h1>${v[3]}</h1>
+  <p class="obj"><b>Objetivo:</b> ${v[4]}</p>
+  <h2>Referencias</h2><div class="refs"><div class="tri" style="margin-top:0">${[1,2,3].map(i=>`<img src="img/${c}-${i}.jpg" alt="Referencia ${i} de ${c}">`).join("")}</div>${extra?`<div class="vref">${extra}</div>`:""}</div>
+  ${c==="V1"?`<h2>Foto de referencia del plato</h2><img src="img/pollo.jpg" alt="Filete de pechuga a la parrilla" style="width:260px;border-radius:6px">`:`<h2>Toma por toma</h2><div style="overflow-x:auto;margin-top:6px"><img src="img/tira-${c}.jpg" alt="Tomas de referencia de ${c}, una por toma" style="width:100%;min-width:760px;max-width:1040px"></div>`}
+  <h2>Guion</h2><ol class="g" style="max-width:760px">${g}</ol>
+ </div></section>`}).join("");
+
+const boc=(cls,f,t,s,pie)=>`<div class="boc ${cls}"><img src="${im(f)}" alt=""><span class="mk">BEEF TALLER</span><div class="tx"><b>${t}</b>${s?`<span>${s}</span>`:""}</div></div>`;
+$("posts").innerHTML=posts.map(p=>`<section class="pg" id="${p[0]}">${izq(p[1],p[0])}<div class="der">
+ <div class="tags"><span class="tag">Post de marca</span><span class="tag f">${p[2]}</span></div>
+ <h1>${p[3]}</h1><p class="obj"><b>Objetivo:</b> ${p[8]}</p>
+ <div class="cols"><div><h2>Texto de la pieza</h2><div class="txt">${p[7].map(x=>`<p>${x}</p>`).join("")}</div></div>
+ <div><h2>Boceto de referencia</h2>${boc("b45",p[4],p[5],p[6])}<p class="dato">La foto final es de la sesión nueva.</p></div></div></div></section>`).join("");
+
+$("stories").innerHTML=st.map(s=>`<section class="pg" id="${s[0]}">${izq(s[1],s[0])}<div class="der">
+ <div class="tags"><span class="tag s">Story</span><span class="tag f">Informativa</span></div>
+ <h1>${s[2]}</h1>
+ <div class="cols"><div><h2>Texto en pantalla</h2><div class="txt"><p>${s[4].toUpperCase()}</p>${s[5]?`<p>${s[5]}</p>`:""}</div><h2>Cómo va</h2><p class="obj">${s[6]}</p></div>
+ <div><h2>Boceto de referencia</h2>${boc("b916",s[3],s[4],s[5])}</div></div></div></section>`).join("")+
+ `<section class="pg" id="SL"><div class="izq"><div class="dia">Todos los lunes</div><div class="num">Lun</div><div class="mes">21 y 28 dic · 4 y 11 ene</div><div class="cod">Lunes</div><p class="nota">Ya están aprobadas en el panel.</p></div><div class="der">
+ <div class="tags"><span class="tag s">Story</span><span class="tag f">Informativa</span></div><h1>Hoy descansamos</h1>
+ <div class="cols"><div><h2>Texto en pantalla</h2><div class="txt"><p>HOY DESCANSAMOS</p><p>Retomamos la atención mañana, desde el mediodía.</p></div><h2>Cómo va</h2><p class="obj">Cuatro versiones, una por lunes: la parrilla apagada, la barra a oscuras, la cocina cerrada y el delantal sobre la barra.</p></div>
+ <div><h2>Boceto de referencia</h2>${boc("b916","barra.jpg","Hoy descansamos","Retomamos la atención mañana, desde el mediodía.")}</div></div></div></section>`;
+
+$("promos").innerHTML=promos.map((p,i)=>{const nom=i<3?"Corte para dos":"Para dos";return `<section class="pg" id="${p[0]}v"><div class="izq"><div class="dia">Sin fecha</div><div class="num" style="font-size:120px;margin-top:14px">S/ ${p[5].split(".")[0]}</div><div class="mes">${p[1]}</div><div class="cod">${p[0]} · video</div><p class="nota">Sale cuando se confirme la promoción.</p></div><div class="der">
+ <div class="tags"><span class="tag pc">Por confirmar</span><span class="tag v">Video promocional</span></div>
+ <h1>${nom} · ${p[1]}</h1>
+ <p class="obj"><b>Objetivo:</b> anuncio en Meta para potenciar las visitas y el consumo en el local.</p>
+ <div class="cols"><div><h2>Voz en off</h2><div class="txt"><p>«${nom} en Beef Taller: ${p[2]}, por S/ ${p[5]}.»</p><p>«Escríbenos por WhatsApp y te mandamos toda la información.»</p></div>
+ <h2>Imagen</h2><p class="obj">Material que ya existe: ${p[8][0].toLowerCase()+p[8].slice(1)} Cierra con el outro de Beef Taller.</p></div>
+ <div><h2>Referencias</h2><div class="tri" style="margin-top:6px">${p[7].map(f=>`<img src="${im(f)}" alt="">`).join("")}</div></div></div></div></section>
+ <section class="pg" id="${p[0]}g"><div class="izq"><div class="dia">Sin fecha</div><div class="num" style="font-size:120px;margin-top:14px">S/ ${p[5].split(".")[0]}</div><div class="mes">${p[1]}</div><div class="cod">${p[0]} · gráfica</div><p class="nota">Sale junto con su video.</p></div><div class="der">
+ <div class="tags"><span class="tag pc">Por confirmar</span><span class="tag">Pieza gráfica promocional</span></div>
+ <h1>${nom} · ${p[1]}</h1>
+ <p class="obj"><b>Objetivo:</b> anuncio en Meta para potenciar las visitas y el consumo en el local. No va al perfil.</p>
+ <div class="cols"><div><h2>Texto de la pieza</h2><div class="txt precio"><p>${nom.toUpperCase()}</p><p>${p[3]}</p><p><s>S/ ${p[4]}</s> &nbsp; S/ ${p[5]}</p><p>Escríbenos por WhatsApp.</p><p>Abajo: Jr. Manuel Irribarren 571 · Surquillo. Martes a domingo, de 12 a 10 pm.</p></div>
+ <p class="dato">El precio tachado es la suma de los precios de la carta del local.</p></div>
+ <div><h2>Boceto de referencia</h2>${boc("b45",p[6],nom,p[3]+` · S/ ${p[5]}`)}</div></div></div></section>`}).join("");
+
+// calendario: lunes 14-dic-2026 a domingo 17-ene-2027
+const ev={};const add=(k,t,c,h)=>{(ev[k]=ev[k]||[]).push([t,c,h])};
+["2026-12-15","2026-12-16","2026-12-17","2026-12-18"].forEach(k=>add(k,"Piezas del Sprint 1","ya","s1"));
+orden.forEach(c=>{const v=vid.find(x=>x[0]===c);add(FV[c],c+" · "+v[3],"vd",c)});
+posts.forEach(p=>add(p[1],p[0]+" · "+p[3],"po",p[0]));
+st.forEach(s=>add(s[1],s[0]+" · "+s[2].replace("Un plato · ",""),"sy",s[0]));
+["2026-12-21","2026-12-28","2027-01-04","2027-01-11"].forEach(k=>add(k,"Hoy descansamos","ds","SL"));
+const fer={"2026-12-25":"Navidad","2027-01-01":"Año Nuevo"};
+let h=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].map(x=>`<div class="h">${x}</div>`).join("");
+for(let x=new Date(2026,11,14);x<=new Date(2027,0,17);x.setDate(x.getDate()+1)){
+ const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+ const s1=k>="2026-12-15"&&k<="2026-12-18";
+ h+=`<div class="c${s1?" s1":""}"><div class="n">${x.getDate()}${x.getDate()===1||k==="2026-12-14"?`<em>${MS[x.getMonth()].slice(0,3)}</em>`:""}${fer[k]?`<em>${fer[k]}</em>`:""}</div>${(ev[k]||[]).map(e=>`<a class="chip ${e[1]}" href="#${e[2]}">${e[0]}</a>`).join("")}</div>`;
+}
+$("cal").innerHTML=h;
+</script>
+</body>
+</html>
