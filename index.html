@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BEEF Sprint 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#14110F;--ink2:#5d5650;--line:#E3DED5;--hueso:#F4F0E8;--rojo:#C8402F}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -43,6 +43,29 @@ ol.g li.vo::before{content:"Voz";display:block;font-family:"League Gothic";text-
 ol.g li.d{display:grid;grid-template-columns:26px 1fr}
 ol.g li.d .who{font-family:"League Gothic";color:var(--rojo);font-weight:400}
 .refs{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;margin-top:6px}.refs .tri{flex:0 1 560px}.vref{flex:0 1 250px}
+.tt{width:100%;border-collapse:collapse;margin-top:6px}
+.tt td{vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+.tt td.n{font-family:"League Gothic";font-size:26px;color:var(--rojo);width:34px;padding-top:6px}
+.tt td.f{width:96px}.tt td.f img,.tt .nv{width:90px;aspect-ratio:9/16;object-fit:cover;border-radius:5px;display:block;background:#111}
+.tt .nv{background:var(--hueso);border:1.5px dashed #b9b2a6;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"League Gothic";text-transform:uppercase;font-size:15px;letter-spacing:.05em;color:var(--ink2);padding:6px}
+.tt .nv.tk{background:#fffdf7;border-color:var(--ink)}.tt .nv.ou{background:var(--ink);color:#fff;border:0}
+.tt .k{display:block;font-family:"League Gothic";text-transform:uppercase;font-size:13.5px;letter-spacing:.08em;color:var(--ink2)}
+.tt .k.r{color:var(--rojo)}.tt td.ve{width:46%}.tt .q{font-weight:600}
+.tks{display:flex;gap:26px;flex-wrap:wrap;margin-top:8px}
+.tk{width:250px;background:#fffdf7;color:#111;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.45;padding:20px 18px 22px;box-shadow:0 1px 0 #ddd,0 6px 18px rgba(0,0,0,.12);position:relative}
+.tk::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(-45deg,transparent 6px,#fffdf7 0) 0 0/12px 8px,linear-gradient(45deg,transparent 6px,#fffdf7 0) 0 0/12px 8px}
+.tk .lg2{font-family:"League Gothic";font-size:34px;line-height:.95;text-align:center;letter-spacing:.02em}
+.tk .sub{text-align:center;font-size:10.5px;letter-spacing:.25em;margin-bottom:10px}
+.tk hr{border:0;border-top:1px dashed #555;margin:9px 0}
+.tk .big{font-size:16px;font-weight:600;text-align:center}
+.tk .c{text-align:center}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:10px}
+.ig iframe{width:100%;max-width:330px;height:600px;border:0;border-radius:8px;background:#f2f2f2}
+.ig a.po img{width:100%;max-width:330px;border-radius:8px}
+.ind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:26px}
+.ind div{border-top:1px solid var(--ink);padding:12px 0 16px}.ind h3{font-family:"League Gothic";text-transform:uppercase;font-weight:400;font-size:25px;line-height:1.05;margin-bottom:4px}
+.ind p{font-size:15.5px;color:var(--ink2)}
+@media (max-width:900px){.ig,.ind{grid-template-columns:1fr}.tt td.f{width:70px}.tt td.f img,.tt .nv{width:64px}.tt td.ve{width:auto}}
 .dato{font-size:14px;color:var(--ink2);margin-top:8px}
 video{width:100%;max-width:250px;border-radius:8px;background:#000;display:block}
 /* bocetos */
@@ -54,6 +77,7 @@ video{width:100%;max-width:250px;border-radius:8px;background:#000;display:block
 .boc .tx span{font-size:14px;display:block;margin-top:6px;line-height:1.25}
 .boc .mk{position:absolute;top:14px;right:16px;z-index:2;font-family:"League Gothic";font-size:20px;letter-spacing:.06em}
 .boc .pie{position:absolute;top:14px;left:16px;z-index:2;font-size:13px;opacity:.9}
+.boc.bn img{filter:grayscale(1) contrast(1.1)}
 .b45{aspect-ratio:4/5;width:100%;max-width:340px}.b916{aspect-ratio:9/16;width:100%;max-width:262px}
 .par{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 .txt{border-left:3px solid var(--rojo);padding:4px 0 4px 16px;margin-top:6px;font-size:18px;max-width:60ch}
@@ -135,6 +159,13 @@ th{font-family:"League Gothic";font-weight:400;text-transform:uppercase;letter-s
  </div>
 </section>
 
+<section class="plana" id="como">
+ <h1>Cómo se tienen que ver los videos</h1>
+ <p class="lead">Estos tres videos son la referencia de a qué queremos llegar: gran angular, más luz, planos abiertos y planos cenitales. Debajo, las indicaciones que valen para todos los videos.</p>
+ <div class="ig" id="ig"></div>
+ <div class="ind" id="ind"></div>
+</section>
+
 <section class="plana" id="calendario">
  <h1>Calendario tentativo</h1>
  <div class="calw">
@@ -173,127 +204,25 @@ th{font-family:"League Gothic";font-weight:400;text-transform:uppercase;letter-s
 <div id="promos"></div>
 
 <script>
-const vid=[
- ["V1","mar 15 dic","La orden","Filete de pechuga a la parrilla","Que quien no conoce Beef Taller vea que cada plato se cocina al momento, frente a la barra, y se antoje del filete de pechuga a la parrilla de la carta, jugoso por dentro, como una opción para el almuerzo.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "a|Suena la campanita del pase.",
-  "v|Cocina: «Sale una pechuga a la parrilla.»",
-  "a|Zoom al ticket, con BEEF TALLER arriba: BARRA · 1 PECHUGA A LA PARRILLA · PAPAS FRITAS · ENSALADA.",
-  "a|Los ingredientes y la preparación, sin narración, con el sonido de la cocina: la pechuga cruda, la marinada con aceite de oliva, tomillo, ajo y limón, la parrilla, la vuelta con la pinza, el corte que muestra que está jugosa, las papas fritas, la ensalada y el emplatado.",
-  "v|A la mitad, desde la cocina: «En Beef Taller, a la gente le encanta este plato.»",
-  "a|Cierra con un ticket sobre la barra: «Ven a probarlo a Beef Taller», con dirección, horario y redes. Outro de Beef Taller."]],
- ["V2","jue 17 dic","Pantalla dividida","Picaña americana","Que se entienda el formato del local: comes en una barra, a un metro de la parrilla, sin mantel ni ceremonia, y que la picaña americana se vea como un corte para cualquier día, no solo para una ocasión.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "a|Arriba, todo el video: la picaña cruda, la parrilla y la llama, el corte y el cocinero que la sirve.",
-  "a|Abajo, todo el video: la persona que recibe la picaña y la come. Sonido real.",
-  "v|Al final, el cocinero: «Picaña americana de Beef Taller. Buen provecho.»",
-  "a|Outro de Beef Taller."]],
- ["V3","sáb 19 dic","Llamada","«¿Ya lanzaron el anuncio?»","Anunciar el Corte para dos para que vengan acompañados esa misma semana, y de paso mostrar los cortes de la carta para que vuelvan.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "a|Un segundo de tono de llamada. A es la dueña; B, alguien de la agencia. Debajo, el sonido de la cocina.",
-  "d|A|Oye, ¿ya lanzaron el anuncio de Beef Taller?",
-  "d|B|¿Cuál anuncio?",
-  "d|A|El Corte para dos: dos cortes de carne y dos bebidas a un solo precio.",
-  "d|B|¿Estás segura?",
-  "d|A|Sí, esta temporada es para compartir, pues.",
-  "d|B|Ok, ¿algo más?",
-  "d|A|Sí, que de paso se enamoren de nuestros cortes: tenemos picaña, bife con tagliatelle, lomo saltado…",
-  "d|B|Suena bien.",
-  "d|A|Más bien, ¿no te quieres venir a cenar?",
-  "d|B|Pero es martes.",
-  "d|A|Por eso. Para comerte un buen corte de carne, cualquier fecha puede ser especial.",
-  "a|Imagen: los cortes en la parrilla, la llamarada, la picaña, el bife con tagliatelle y el lomo saltado. Outro de Beef Taller."]],
- ["V4","dom 20 dic","Plato favorito","Tallarín saltado","Ponerle cara a quien cocina: que la gente conozca al equipo y reciba una recomendación sincera del tallarín saltado, para que lo pida la próxima vez.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "a|A pregunta fuera de cuadro; B es el cocinero.",
-  "d|A|¿Cuál es tu plato favorito de Beef Taller?",
-  "d|B|Me quedo con el tallarín saltado. Aquí en Beef Taller la especialidad son las carnes, y este tallarín viene con lomo fino en cubos grandes, con una cocción perfecta.",
-  "d|A|¿Cómo sabes que es perfecta?",
-  "d|B|Porque lo preparo yo. (Se ríe.) Se me hace agua la boca. Lo recomiendo a todo el mundo.",
-  "a|Imagen: el cocinero responde en la cocina, el wok y la llamarada, el tallarín al wok, él lo emplata y el plato terminado. Outro de Beef Taller."]],
- ["V5","mar 22 dic","Educativo","Bife nacional engorde con tagliatelle a la crema","Presentar el bife nacional de engorde con tagliatelle a la crema: qué corte es, cuánto pesa y cómo se prepara, para que quien busca un almuerzo de carne lo pida.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "v|Chef: «Este es un bife nacional de engorde de 300 gramos. Te voy a mostrar cómo lo preparamos en Beef Taller.»",
-  "v|Chef: cómo va a la parrilla y cómo se sirve con el tagliatelle a la crema en salsa de la casa, a base de champiñones, con un toque de ajo y un punto de blue cheese y parmesano (el texto lo confirmamos con la cocina).",
-  "a|Imagen: el bife crudo, la parrilla, el sellado, el tagliatelle a la crema en la sartén, el emplatado y el plato que llega a la barra. Outro de Beef Taller."]],
- ["V6","jue 24 dic","La orden","Lomo saltado Beef Taller","Antojar el lomo saltado, el plato prioritario, y recordar que también se pide por Rappi para comerlo en casa.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "a|Suena la campanita del pase.",
-  "v|Cocina: «Sale un lomo saltado Beef Taller.»",
-  "a|Zoom al ticket: 1 LOMO SALTADO BEEF TALLER · LOMO FINO 190 GR.",
-  "a|Los ingredientes y la preparación, con el sonido del wok: el lomo fino crudo, el wok, la llamarada, la cebolla y el tomate, las papas, el arroz con choclo y el emplatado.",
-  "v|A la mitad, el cliente desde la barra: «¡Bien salteado, eh!»",
-  "a|Cierra con el ticket sobre la barra y el outro de Beef Taller, con Rappi."]],
- ["V7","sáb 26 dic","Llamada","«¿Salimos a cenar hoy?»","Poner a Beef Taller como plan para una noche cualquiera de semana: se llega sin reservar, se come en la barra o se recoge para llevar.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "a|Un segundo de tono de llamada. A es él; B, ella.",
-  "d|A|¿Salimos a cenar hoy?",
-  "d|B|¿Hoy?",
-  "d|A|Sí. Han abierto un restaurante de carnes en Surquillo, se llama Beef Taller.",
-  "d|B|Ya, pero hay que reservar.",
-  "d|A|No. Llegas, te sientas en la barra y ahí ya pides todo.",
-  "d|B|Ay, pero acabo de salir del gimnasio.",
-  "d|A|Dale, no seas tímida. Ahí te recojo.",
-  "a|Imagen: la fachada con el letrero de noche, la barra con gente, la carne que sale de la parrilla, el corte y dos platos que llegan a la barra. Música tipo jazz. Outro de Beef Taller."]],
- ["V8","mar 29 dic","Educativo","Pepper steak","Que quien ve el video sepa qué es el pepper steak (bife ancho nacional de 400 gr, salsa de pimienta y puré cremoso) y lo pida en su próxima visita.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "v|Chef: «Este es un bife ancho nacional de cuatrocientos gramos. Con él, en Beef Taller hacemos un pepper steak espectacular. Te enseño cómo lo hacemos.»",
-  "a|Imagen: el bife crudo, el sellado en la parrilla, la salsa de pimienta en la sartén, la salsa que cae sobre el bife, el puré cremoso y el plato servido. Outro de Beef Taller."]],
- ["V9","jue 31 dic","Pantalla dividida","Beef Taller Burger","Mostrar la Beef Taller Burger desde la parrilla hasta el primer mordisco, para que se reconozca como la hamburguesa de la casa y la pidan en la barra o por Rappi.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "a|Arriba, todo el video: la carne a la parrilla, el blue cheese, el armado y la hamburguesa servida.",
-  "a|Abajo, todo el video: la persona que la come. Sonido real de la parrilla.",
-  "a|Outro de Beef Taller."]],
- ["V10","sáb 2 ene","Plato favorito","Carne braseada en vino tinto","Presentar al segundo cocinero y hacer conocida la carne braseada en vino tinto como una cena para un día normal, después de la oficina.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "a|A pregunta fuera de cuadro; B es el cocinero.",
-  "d|A|¿Cuál es tu plato favorito de Beef Taller?",
-  "d|B|La carne de res braseada en vino tinto. La cocinamos ocho horas, hasta que queda tan tierna que se deshace con la cuchara.",
-  "d|A|¿Y sale bastante?",
-  "d|B|Es de los platos que más piden. Parece fancy, pero es una cena para un día normal, en el que sales de la oficina y quieres comer algo con una explosión de sabor.",
-  "a|Imagen: el cocinero responde, la braseada en su salsa, la cuchara que la desmenuza, el puré y él la sirve. Outro de Beef Taller."]],
- ["V11","mar 5 ene","La orden","Una clásica y una Beef Taller","Recordar las dos hamburguesas, la clásica y la Beef Taller, y con el final de «eran para llevar» contar que también se pueden recoger.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "a|Suena la campanita del pase.",
-  "v|Cocina: «Salen una clásica y una Beef Taller.»",
-  "a|Zoom al ticket: 1 CLÁSICA · 1 BEEF TALLER BURGER.",
-  "a|La preparación de la clásica: el brioche, la salsa secreta, la cebolla blanca, la carne de molienda diaria a la parrilla, el queso y el armado.",
-  "v|A la mitad, el cocinero: «Ahora toca armar la especial de la casa.»",
-  "a|La Beef Taller: salsa blue cheese, champiñones, cebolla caramelizada y tocino horneado.",
-  "a|Final: plano desde arriba de las dos hamburguesas que llegan a la barra.",
-  "v|Desde la barra: «Oye, pero eran para llevar.»",
-  "a|El cocinero las envuelve. Ticket final sobre la barra y outro de Beef Taller."]],
- ["V12","jue 7 ene","Llamada","«Tengo un antojo de carne»","Llevar el almuerzo de semana a Beef Taller: que quien trabaja cerca y no sabe qué almorzar sepa que hay una barra de carnes sin reserva, a pocos minutos.",[
-  "a|Abre con el logo de Beef Taller al centro, sobre la primera toma del video.",
-  "a|Hora del almuerzo. Un segundo de tono de llamada. A es la que tiene antojo, vestida de oficina; B, quien conoce el lugar.",
-  "d|A|Tengo un antojo de carne terrible, pero no sé qué vamos a almorzar hoy día.",
-  "d|B|¿Una picaña?",
-  "d|A|Buenazo, pero no… algo más.",
-  "d|B|¿Una hamburguesa? Pura carne.",
-  "d|A|No, quiero algo más jugoso. La hamburguesa es jugosa, pero no tanto como un bife.",
-  "d|B|Ah, ya, yo conozco un lugar. Está aquí cerca nomás.",
-  "d|A|¿Sí?",
-  "d|B|Sí, se llama Beef Taller, y lo mejor es que no tienes que reservar.",
-  "d|A|¿Es un restaurante?",
-  "d|B|No, es mejor. Es una barra con cocina abierta, ves cómo te preparan todo. Tienen los mejores cortes que he probado hasta ahora.",
-  "d|B|Y si quieres algo distinto, tienen un filete de pechuga a la parrilla con papas fritas y ensalada.",
-  "d|A|Bueno, vamos. Oye, por si acaso, todavía no sé qué voy a pedir.",
-  "a|Imagen: la persona de oficina con el celular, la picaña, la hamburguesa, el bife en la parrilla y el corte, el filete de pechuga a la parrilla y la barra. Outro de Beef Taller."]]
-];
+const VIDEOS=[{"cod": "V1", "fecha": "2026-12-22", "formato": "La orden", "titulo": "Filete de pechuga a la parrilla", "objetivo": "Que quien no conoce Beef Taller vea que cada plato se cocina al momento, frente a la barra, y se antoje del filete de pechuga a la parrilla, jugoso por dentro, como una opción para el almuerzo.", "apertura": "foto:pollo.jpg", "tickets": ["V1-orden", "V1-final"], "tomas": [["apertura", "La pechuga servida, con el logo de Beef Taller al centro.", "s|Suena la campanita del pase."], ["ticket:V1-orden", "Una mano con guante negro deja el ticket en el pase. Zoom al centro del ticket.", "v|Un cocinero, fuerte|¡Sale una pechuga a la parrilla!"], ["V1/03", "Plano cenital: manos con guantes negros sacan la pechuga cruda y la ponen en la tabla.", "s|Sonido de la cocina."], ["nueva", "Plano cenital: las manos echan aceite de oliva, tomillo, ajo y limón sobre la pechuga.", ""], ["V1/04", "Plano abierto (gran angular 0.5x) de la parrilla: la pechuga cae sobre la rejilla.", "s|Chisporroteo de la parrilla."], ["V1/06", "Primer plano: la pinza le da la vuelta y se ven las marcas de la parrilla.", ""], ["V7/07", "Torso del cocinero en la parrilla, sin mostrar el rostro.", "v|Un cocinero, mientras trabaja|A la gente le encanta este plato."], ["V5/12", "En la tabla, el cuchillo corta la pechuga: se ve jugosa por dentro.", ""], ["V6/11", "Las papas fritas salen de la freidora en la canasta.", "s|Sonido del aceite."], ["V5/14", "Manos con guantes arman la ensalada.", ""], ["foto:pollo.jpg", "Plano cenital del emplatado: la pechuga, las papas y la ensalada.", ""], ["V7/11", "El plato llega a la barra y lo recibe el cliente (se ven sus manos y su torso).", ""], ["ticket:V1-final", "El ticket final sobre la barra: «Ven a probarlo a Beef Taller», con dirección, horario y redes.", ""], ["outro", "Outro de Beef Taller.", ""]]}, {"cod": "V2", "fecha": "2026-12-24", "formato": "Pantalla dividida", "titulo": "Picaña americana", "objetivo": "Que se entienda el formato del local: comes en una barra, a un metro de la parrilla, sin mantel ni ceremonia, y que la picaña americana se vea como un corte para cualquier día.", "apertura": "V2/01", "nota": "Todo el video va en pantalla dividida: arriba la cocina, abajo la persona en la barra. Sonido real, sin música encima.", "tomas": [["apertura", "La pantalla dividida, con el logo de Beef Taller al centro.", ""], ["V2/01", "Arriba: manos con guantes negros sacan la picaña cruda. Abajo: la persona llega y se sienta en la barra.", "s|Sonido de la cocina."], ["V2/03", "Arriba: la picaña cae a la parrilla, plano abierto con la llama. Abajo: la persona mira hacia la cocina.", "s|Chisporroteo."], ["V2/05", "Arriba: la pinza le da la vuelta. Abajo: la persona espera, con las manos sobre la barra.", ""], ["V2/07", "Arriba: el cuchillo corta la picaña en la tabla y se ve el punto. Abajo: le acercan el plato.", ""], ["V2/08", "Arriba: el torso del cocinero sirve el plato. Abajo: primer corte con el cuchillo.", ""], ["V2/09", "Arriba: el plato terminado. Abajo: primer bocado y su reacción.", ""], ["V2/10", "Arriba: el cocinero entrega el plato. Abajo: la persona sigue comiendo.", "v|El cocinero, al entregar|Picaña americana al estilo de Beef Taller. Buen provecho."], ["outro", "Outro de Beef Taller.", ""]]}, {"cod": "V3", "fecha": "2026-12-26", "formato": "Llamada", "titulo": "«¿Y si esta semana vamos a Beef Taller?»", "objetivo": "Presentar Beef Taller como un nuevo lugar de carnes en Surquillo, al que se puede ir esa misma semana o pedir desde casa.", "apertura": "V3/10", "nota": "Se escucha la llamada entre dos amigos (A y B) mientras se ven los platos. Voces de personas reales; la voz del otro lado, con efecto de teléfono.", "tomas": [["apertura", "La picaña en la parrilla, con el logo de Beef Taller al centro.", "s|Un segundo de tono de llamada."], ["V7/01", "La fachada con el letrero de Beef Taller.", "d|A|Oye, ¿y si esta semana vamos a Beef Taller?"], ["V12/08", "La barra con gente.", "d|B|¿Cuál es ese?"], ["V7/07", "La cocina abierta: torsos del equipo trabajando, manos con guantes negros.", "d|A|Es un nuevo lugar de carnes aquí en Surquillo."], ["V3/13", "La llamarada del wok.", "d|B|Ah, mira, no había escuchado. ¿Y qué tal está?"], ["V3/11", "La picaña a la parrilla y el corte en la tabla.", "d|A|Yo fui el otro día y probé la picaña. Estaba buenaza."], ["V5/09", "Primer plano de la carne chisporroteando en la parrilla (pausa cómica).", "d|B|¿Y tendrán opción para vegetarianos?"], ["V3/12", "El bife con tagliatelle emplatado.", "d|A|Jajaja, no seas payaso. Vamos, pues. Se me antoja un bife con tagliatelle, lo vi en la carta."], ["V6/16", "El lomo saltado terminado, primer plano.", "d|B|La verdad, tengo ganas de quedarme en casa y ver una película."], ["V7/09", "Manos con guantes empacan un pedido para delivery.", "d|A|Ya, buenazo. Tienen delivery para los flojos."], ["V7/11", "Un plato llega a la barra.", "d|B|Ok, pero temprano, porque mañana trabajo."], ["outro", "Outro de Beef Taller.", ""]]}, {"cod": "V4", "fecha": "2026-12-29", "formato": "Plato favorito", "titulo": "Tallarín saltado", "objetivo": "Ponerle cara a quien cocina: que la gente conozca al equipo y reciba una recomendación sincera del tallarín saltado, para que lo pida la próxima vez.", "apertura": "V4/02", "nota": "La pregunta se hace fuera de cuadro. El rostro del cocinero sale solo cuando responde; el resto del video, manos con guantes y torso. Incluir tomas de él comiendo, como en los reels de Kings of Maillard.", "tomas": [["apertura", "La llamarada del wok, con el logo de Beef Taller al centro.", ""], ["V4/01", "El cocinero en la cocina, plano medio, mirando a quien pregunta.", "d|A|¿Cuál es tu plato favorito de Beef Taller?"], ["V4/02", "La llamarada del wok.", "d|B|Me quedo con el tallarín saltado."], ["V4/03", "Los cubos de lomo fino caen al wok, plano cenital.", "d|B|Aquí en Beef Taller la especialidad son las carnes, y este tallarín viene con lomo fino en cubos grandes, con una cocción perfecta."], ["V4/04", "El tallarín entra al wok y se saltea.", ""], ["V4/09", "Manos con guantes emplatan con la pinza.", "d|A|¿Cómo sabes que es perfecta?"], ["V4/08", "Torso del cocinero con el plato en la mano.", "d|B|Porque lo preparo yo. (Se ríe.)"], ["nueva", "El cocinero prueba un bocado de tallarín con el tenedor: se ven el torso, la mano y la boca.", "d|B|Se me hace agua la boca. Lo recomiendo a todo el mundo."], ["nueva", "Otra toma de él comiendo, apoyado en la barra o en el pase.", ""], ["V4/13", "El plato terminado, primer plano.", ""], ["outro", "Outro de Beef Taller.", ""]]}, {"cod": "V5", "fecha": "2026-12-31", "formato": "Educativo", "titulo": "Bife nacional engorde con tagliatelle a la crema", "objetivo": "Presentar el bife nacional de engorde con tagliatelle a la crema: qué corte es, cuánto pesa y cómo se prepara, para que quien busca un almuerzo de carne lo pida.", "apertura": "V1/01", "nota": "Habla el chef, sin decir su nombre. Más torsos y manos que rostros. Al final se le pregunta qué tal está el plato y se graba su reacción. Los textos de la preparación se confirman con la cocina.", "tomas": [["apertura", "El plato terminado, con el logo de Beef Taller al centro.", ""], ["V1/03", "Torso del chef con el bife crudo en la mano con guante negro.", "v|Chef|Este es un bife nacional de engorde de 300 gramos, y te voy a mostrar cómo lo preparamos en Beef Taller."], ["V1/04", "Plano abierto de la parrilla: el bife cae sobre la rejilla.", "s|Chisporroteo."], ["V1/06", "Primer plano del sellado y la vuelta con la pinza.", "v|Chef|Lo sellamos a la parrilla, por los dos lados. [confirmar con la cocina]"], ["V1/05", "Los champiñones en la sartén.", "v|Chef|Para el tagliatelle hacemos la salsa de la casa, con champiñones y un toque de ajo."], ["V1/08", "La crema en la sartén.", "v|Chef|Luego va la crema, con un punto de blue cheese y parmesano."], ["V1/09", "El tagliatelle entra a la salsa.", ""], ["V1/11", "Plano cenital del emplatado del tagliatelle.", ""], ["V1/13", "El bife se sirve junto al tagliatelle.", ""], ["V1/14", "El plato llega a la barra.", ""], ["nueva", "El chef prueba un bocado. Se ven el torso, la mano y la boca.", "d|A|¿Qué tal está?"], ["nueva", "La reacción del chef, sin guion.", "d|Chef|(Responde con lo que le salga.)"], ["outro", "Outro de Beef Taller.", ""]]}, {"cod": "V6", "fecha": "2027-01-02", "formato": "La orden", "titulo": "Lomo saltado Beef Taller", "objetivo": "Antojar el lomo saltado, el plato prioritario, y recordar que también se pide por Rappi para comerlo en casa.", "apertura": "V6/01", "tickets": ["V6-orden", "V6-final"], "tomas": [["apertura", "El lomo saltado servido, con el logo de Beef Taller al centro.", "s|Suena la campanita del pase."], ["ticket:V6-orden", "Una mano con guante negro deja el ticket en el pase. Zoom al centro del ticket.", "v|Un cocinero, fuerte|¡Sale un lomo saltado!"], ["V6/03", "Plano cenital: el lomo fino crudo en cubos, manos con guantes negros.", "s|Sonido de la cocina."], ["V6/05", "Plano abierto: los cubos caen al wok.", "s|Sonido del wok."], ["V6/07", "La llamarada del wok.", ""], ["V6/08", "La cebolla y el tomate entran al wok.", ""], ["V6/10", "Torso del cocinero saltando el wok frente a la barra.", "v|Un cliente, desde la barra|¡Bien salteado, eh!"], ["V6/11", "Las papas fritas salen de la freidora.", ""], ["V6/13", "El arroz con choclo en su molde, plano cenital.", ""], ["V6/15", "Plano cenital del emplatado.", ""], ["V6/16", "El plato terminado, primer plano.", ""], ["ticket:V6-final", "El ticket final sobre la barra, con «también desde tu casa por Rappi».", ""], ["outro", "Outro de Beef Taller, con Rappi.", ""]]}, {"cod": "V7", "fecha": "2027-01-05", "formato": "Llamada", "titulo": "«¿Salimos a cenar hoy?»", "objetivo": "Poner a Beef Taller como plan para una noche cualquiera de semana: se llega sin reservar y se come en la barra.", "apertura": "V7/01", "nota": "Se escucha la llamada de una pareja (A es él; B, ella) mientras se ven el local y los platos. Música tipo jazz suave debajo. De preferencia, la barra con gente.", "tomas": [["apertura", "La fachada de noche con el letrero, con el logo de Beef Taller al centro.", "s|Un segundo de tono de llamada."], ["V7/02", "La barra de noche.", "d|A|¿Salimos a cenar hoy?"], ["V7/03", "Una persona se sienta en la barra.", "d|B|¿Hoy? Pero si hoy es martes."], ["V7/01", "El letrero de Beef Taller.", "d|A|Ya, pero han abierto un nuevo lugar de carnes en Surquillo. Se llama Beef Taller."], ["V12/08", "La barra con gente comiendo.", "d|B|Pero seguro hay que hacer reserva."], ["V7/08", "Platos que llegan a la barra.", "d|A|No, nada. Llegas, te sientas en la barra y ahí ya pides todo."], ["V7/04", "La carne a la parrilla, plano abierto.", "d|B|Ay, pero ¿estás seguro? Acabo de salir del gimnasio."], ["V7/06", "El corte servido.", "d|A|Dale, no seas tímida. No es que tengas que ir súper elegante. Ahí te recojo."], ["V7/07", "Torso del cocinero que sirve dos platos en la barra.", "s|Sigue el jazz."], ["outro", "Outro de Beef Taller.", ""]]}, {"cod": "V8", "fecha": "2027-01-07", "formato": "Educativo", "titulo": "Pepper steak", "objetivo": "Que quien ve el video sepa qué es el pepper steak (bife ancho nacional de 400 gr, salsa de pimienta y puré cremoso) y lo pida en su próxima visita.", "apertura": "V8/01", "nota": "Habla el chef, sin decir su nombre. Más torsos y manos que rostros. Al final se le pregunta qué tal está el plato y se graba su reacción.", "tomas": [["apertura", "El pepper steak servido, con el logo de Beef Taller al centro.", ""], ["V8/02", "Torso del chef con el bife crudo en la mano con guante negro.", "v|Chef|Este es un bife ancho nacional de cuatrocientos gramos. Con él, en Beef Taller hacemos un pepper steak espectacular. Te enseño cómo lo hacemos."], ["V8/03", "El bife cae a la parrilla.", "s|Chisporroteo."], ["V8/05", "Primer plano del sellado.", ""], ["V8/08", "La salsa de pimienta en la sartén.", "v|Chef|La salsa de pimienta la hacemos aquí mismo. [confirmar con la cocina]"], ["V8/09", "El cucharón deja caer la salsa sobre el bife.", ""], ["V8/12", "El puré cremoso.", ""], ["V8/14", "El plato servido.", ""], ["nueva", "El chef prueba un bocado. Se ven el torso, la mano y la boca.", "d|A|¿Qué tal está?"], ["nueva", "La reacción del chef, sin guion.", "d|Chef|(Responde con lo que le salga.)"], ["outro", "Outro de Beef Taller.", ""]]}, {"cod": "V9", "fecha": "2027-01-09", "formato": "Pantalla dividida", "titulo": "Beef Taller Burger", "objetivo": "Mostrar la Beef Taller Burger desde la parrilla hasta el primer mordisco, para que se reconozca como la hamburguesa de la casa y la pidan en la barra o por Rappi.", "apertura": "V9/01", "nota": "Todo el video va en pantalla dividida: arriba la cocina, abajo la persona que la come. Sin voz: sonido real de la parrilla.", "tomas": [["apertura", "La pantalla dividida, con el logo de Beef Taller al centro.", ""], ["V9/02", "Arriba: la carne cruda en manos con guantes negros. Abajo: la persona espera en la barra.", "s|Sonido de la cocina."], ["V9/03", "Arriba: la carne a la parrilla, con llama. Abajo: mira hacia la cocina.", "s|Chisporroteo."], ["V9/06", "Arriba: el blue cheese se derrite sobre la carne.", ""], ["V9/07", "Arriba: el armado con champiñones, cebolla caramelizada y tocino.", ""], ["V9/09", "Arriba: la hamburguesa servida. Abajo: la toma con las dos manos.", ""], ["V9/10", "Arriba: el corte por la mitad. Abajo: el primer mordisco y su reacción.", ""], ["outro", "Outro de Beef Taller.", ""]]}, {"cod": "V10", "fecha": "2027-01-12", "formato": "Plato favorito", "titulo": "Carne braseada en vino tinto", "objetivo": "Presentar al segundo cocinero y hacer conocida la carne braseada en vino tinto como una cena para un día normal, después de la oficina.", "apertura": "V10/03", "nota": "La pregunta se hace fuera de cuadro. El rostro del cocinero sale solo cuando responde; el resto, manos con guantes y torso. Incluir tomas de él comiendo.", "tomas": [["apertura", "La braseada servida, con el logo de Beef Taller al centro.", ""], ["V10/01", "El cocinero en la cocina, plano medio.", "d|A|¿Cuál es tu plato favorito de Beef Taller?"], ["V10/02", "La braseada en su salsa.", "d|B|La carne de res braseada en vino tinto. La cocinamos ocho horas, hasta que queda tan tierna que se deshace con la cuchara."], ["V10/07", "La cuchara desmenuza la carne.", "d|A|¿Y sale bastante?"], ["V10/11", "El puré.", "d|B|Es de los platos que más piden. Parece bien fancy, pero es una cena para un día normal: es contundente y es deliciosa."], ["V10/05", "Manos con guantes emplatan.", "d|B|Sales de la oficina y quieres algo con una explosión de sabor: esta es la opción."], ["nueva", "El cocinero prueba la braseada con la cuchara: torso, mano y boca.", ""], ["V10/12", "El plato terminado.", ""], ["outro", "Outro de Beef Taller.", ""]]}, {"cod": "V11", "fecha": "2027-01-14", "formato": "La orden", "titulo": "Una clásica y una Beef Taller", "objetivo": "Recordar las dos hamburguesas, la clásica y la Beef Taller, y con el final de «eran para llevar» contar que también se pueden recoger.", "apertura": "V11/01", "tickets": ["V11-orden", "V11-final"], "tomas": [["apertura", "Las hamburguesas servidas, con el logo de Beef Taller al centro.", "s|Suena la campanita del pase."], ["ticket:V11-orden", "Una mano con guante negro deja el ticket en el pase. Zoom al centro del ticket.", "v|Un cocinero, fuerte|¡Sale una hamburguesa clásica y una Beef Taller!"], ["V11/03", "Los panes brioche a la parrilla.", "s|Sonido de la cocina."], ["V11/06", "Plano cenital: manos con guantes forman la carne de molienda del día.", ""], ["V11/07", "Plano abierto: la carne a la parrilla, con llama.", "s|Chisporroteo."], ["V11/11", "El queso se derrite sobre la carne.", ""], ["V11/10", "Plano cenital del armado de la clásica: salsa, cebolla blanca, carne y queso.", ""], ["V7/07", "Torso del cocinero.", "v|El cocinero|Ahora toca armar la especial de la casa."], ["V11/13", "Plano cenital de la Beef Taller: salsa blue cheese, champiñones, cebolla caramelizada y tocino horneado.", ""], ["V11/17", "Plano desde arriba de las dos hamburguesas que llegan a la barra.", ""], ["nueva", "Las manos del cliente en la barra, frente a las hamburguesas (sin mostrar el rostro).", "v|El cliente, desde la barra|Oye, pero eran para llevar."], ["V11/18", "Plano cenital: el cocinero las envuelve en papel, con guantes negros.", ""], ["ticket:V11-final", "El ticket final sobre la barra: «para comer en la barra o para llevar».", ""], ["outro", "Outro de Beef Taller.", ""]]}, {"cod": "V12", "fecha": "2027-01-15", "formato": "Llamada", "titulo": "«Tengo un antojo de carne»", "objetivo": "Llevar el almuerzo de semana a Beef Taller: que quien trabaja cerca y no sabe qué almorzar sepa que hay una barra de carnes sin reserva, a pocos minutos.", "apertura": "V12/01", "nota": "Hora del almuerzo. A, vestida de oficina, tiene el antojo; B conoce el lugar. Se escucha la llamada mientras se ven los platos.", "tomas": [["apertura", "La picaña cruda, con el logo de Beef Taller al centro.", "s|Un segundo de tono de llamada."], ["nueva", "Torso de una persona con ropa de oficina, con el celular en la mano.", "d|A|Tengo un antojo de carne terrible, pero no sé qué vamos a almorzar hoy."], ["V12/02", "La picaña a la parrilla.", "d|B|¿Una picaña?"], ["V12/01", "La picaña en la tabla.", "d|A|Buenaza, pero no… algo más."], ["V12/03", "La hamburguesa servida.", "d|B|¿Una hamburguesa? Pura carne."], ["V12/04", "La carne de la hamburguesa a la parrilla.", "d|A|No, quiero algo más jugoso."], ["V12/06", "El bife a la parrilla, manos con guantes.", "d|B|¿Un bife, quizás? Yo conozco un lugar. Está aquí cerca."], ["V12/14", "El corte del bife en la tabla.", "d|A|¿Sí?"], ["V12/08", "La barra con gente.", "d|B|Sí, se llama Beef Taller, y lo mejor es que no tienes que reservar. Vamos de frente a almorzar."], ["V12/09", "La barra y la cocina abierta.", "d|A|¿Es tipo un restaurante?"], ["V12/13", "Torso del cocinero que sirve un corte.", "d|B|No, es mejor. Es una barra con cocina abierta, ves cómo te preparan todo. Y tienen unos cortes excelentes, súper accesibles."], ["V12/10", "Una persona en la barra recibe su plato.", "d|A|Bueno, vamos. Pero por si acaso, todavía no sé qué voy a pedir."], ["outro", "Outro de Beef Taller.", ""]]}];
+const TICKETS={"V1-orden": {"tipo": "orden", "lineas": ["BARRA", "1 FILETE DE PECHUGA A LA PARRILLA", "  PAPAS FRITAS", "  ENSALADA"]}, "V1-final": {"tipo": "final", "lineas": ["VEN A PROBARLO", "A BEEF TALLER"], "pie": "En la barra o para llevar"}, "V6-orden": {"tipo": "orden", "lineas": ["BARRA", "1 LOMO SALTADO BEEF TALLER", "  LOMO FINO 190 GR", "  ARROZ CON CHOCLO", "  PAPAS CRUJIENTES"]}, "V6-final": {"tipo": "final", "lineas": ["VEN A PROBARLO", "A BEEF TALLER"], "pie": "También desde tu casa por Rappi"}, "V11-orden": {"tipo": "orden", "lineas": ["BARRA", "1 HAMBURGUESA CLÁSICA", "1 BEEF TALLER BURGER"]}, "V11-final": {"tipo": "final", "lineas": ["VEN A PROBARLAS", "A BEEF TALLER"], "pie": "Para comer en la barra o para llevar"}};
+const INDICACIONES=[["Logo al inicio", "Todos los videos abren con el logo de Beef Taller al centro, sobre la primera toma del video. Y se menciona Beef Taller desde el inicio, o a la mitad cuando no se pueda."], ["Manos con guantes negros y torsos", "En todos los platos se ven muchas manos con guantes negros y torsos del equipo. Pocos rostros: el rostro sale solo cuando alguien habla a cámara."], ["Gran angular y planos abiertos", "Usar el gran angular del celular (0.5x) para ver la parrilla y la cocina completas, y planos abiertos con buena luz, como en las referencias."], ["Planos cenitales", "Desde arriba para los ingredientes, el emplatado y el envuelto."], ["Cortes rápidos", "Los videos se editan con cortes rápidos. Para eso hay que grabar variedad: varias tomas de cada paso de la preparación y desde varios ángulos."], ["Educativos con reacción", "En los videos educativos, al final se le pregunta al chef qué tal está el plato y se graba su reacción."], ["Plato favorito con el cocinero comiendo", "En los videos de plato favorito, además de cocinar, el cocinero come su plato, como en los reels de Kings of Maillard."], ["Tickets impresos", "Los videos de La orden (V1, V6 y V11) usan dos tickets cada uno. Imprimirlos antes de la sesión: están en la página de cada video."], ["Todo grabable", "Cada toma se puede grabar en el local, con lo que hay. Las tomas marcadas «toma nueva» no existen todavía y se graban en la sesión."]];
+const REFERENCIAS=[["https://www.instagram.com/reel/Dgw2NgFN3Ig/", "Dgw2NgFN3Ig", "reel", "Gran angular (0.5x)", "Kings of Maillard · Umami prawns. La cocina se ve completa y cerca a la vez."], ["https://www.instagram.com/reel/DgfHWfQKA2G/", "DgfHWfQKA2G", "reel", "Más luz y planos abiertos", "Kings of Maillard · Kimchi noodles. Todo más iluminado que la luz normal del local; planos más abiertos y manos con guantes negros."], ["https://www.instagram.com/p/Dcf6zotDIl0/", "Dcf6zotDIl0", "p", "Planos cenitales", "Kings of Maillard · Wood-fired leeks. El plato desde arriba."]];
+const APERTURA="Logo de Beef Taller al centro, sobre esta primera toma.";
 // fechas nuevas de los videos (desde el martes 22-dic). V3 va primero porque la llamada pasa un martes.
-const FV={V3:"2026-12-22",V1:"2026-12-24",V2:"2026-12-26",V4:"2026-12-29",V5:"2026-12-31",V6:"2027-01-02",V7:"2027-01-05",V8:"2027-01-07",V9:"2027-01-09",V10:"2027-01-12",V11:"2027-01-14",V12:"2027-01-15"};
+const FV=Object.fromEntries(VIDEOS.map(v=>[v.cod,v.fecha]));
 const posts=[
  ["P1","2026-12-23","Post","El corte de la semana","picana.jpg","El corte de la semana","Escríbenos para saber qué tenemos para ti esta semana.",
   ["EL CORTE DE LA SEMANA","Escríbenos para saber qué tenemos para ti esta semana en Beef Taller.","Abajo: Jr. Manuel Irribarren 571 · Surquillo. Martes a domingo, de 12 a 10 pm."],
   "Que la gente escriba para preguntar por el corte de la semana y tenga un motivo para venir."],
- ["P2","2026-12-25","Imagen","Feliz Navidad","bife-tagliatelle.jpg","Feliz Navidad","De parte de todo el equipo de Beef Taller.",
-  ["FELIZ NAVIDAD","De parte de todo el equipo de Beef Taller.","Una sola imagen, con el logo arriba."],
+ ["P2","2026-12-25","Imagen","Feliz Navidad","cortes-cocinero.jpg","Feliz Navidad","De parte de todo el equipo de Beef Taller.",
+  ["FELIZ NAVIDAD","De parte de todo el equipo de Beef Taller.","Una sola foto en blanco y negro, con el logo arriba: manos con guantes negros trabajando la carne, o torsos del equipo. Que se vean personas, más que platos."],
   "Saludar por Navidad a quienes nos siguen. Es un post de saludo, sin promoción."],
  ["P3","2026-12-30","Post","Ven acompañado","corte.jpg","Corte para dos","Dos cortes a elegir y dos bebidas.",
   ["CORTE PARA DOS","Dos cortes a elegir y dos bebidas.","Escríbenos y te mandamos toda la información.","Abajo: dirección y horario."],
   "Invitar a venir de a dos. No lleva precio: el precio va solo en los anuncios."],
- ["P4","2027-01-01","Imagen","Feliz Año Nuevo","braseada.jpg","Feliz Año Nuevo","De parte de todo el equipo de Beef Taller.",
-  ["FELIZ AÑO NUEVO","De parte de todo el equipo de Beef Taller.","Una sola imagen, con el logo arriba."],
+ ["P4","2027-01-01","Imagen","Feliz Año Nuevo","cortes-barra.jpg","Feliz Año Nuevo","De parte de todo el equipo de Beef Taller.",
+  ["FELIZ AÑO NUEVO","De parte de todo el equipo de Beef Taller.","Una sola foto en blanco y negro, con el logo arriba: manos con guantes negros trabajando la carne, o torsos del equipo. Que se vean personas, más que platos."],
   "Saludar por Año Nuevo a quienes nos siguen. Es un post de saludo, sin promoción."],
  ["P5","2027-01-06","Carrusel","Nuestros cortes","cortes-barra.jpg","Nuestros cortes","Picaña americana · Angus nacional · bife argentino · bife ancho",
   ["Portada: NUESTROS CORTES, con los cortes crudos.","Una lámina por corte, con su peso y su guarnición: picaña americana, bife ancho Angus nacional, bife ancho argentino y bife ancho, todos de 300 gr.","Cada lámina lleva una línea que explica el corte.","Última lámina: dirección y horario."],
@@ -311,7 +240,7 @@ const st=[
  ["S6","2027-01-03","Cómo llegar","fachada.jpg","Cómo llegar","Jr. Manuel Irribarren 571 · Surquillo. Martes a domingo, de 12 a 10 pm.","Sticker de ubicación. Foto de la fachada."],
  ["S7","2027-01-13","Pídelo por Rappi","lomo-rappi.jpg","Pídelo por Rappi","Lomo saltado Beef Taller.","Sticker de enlace a Rappi. Sale el mismo día que el post del lomo."],
  ["S8","2027-01-06","Nuestros cortes","cortes-cocinero.jpg","Así llegan nuestros cortes","","El cocinero con el corte crudo. Sale el mismo día que el carrusel de cortes."],
- ["S9","2026-12-26","Un plato · Picaña americana","picana.jpg","Picaña americana","300 gr, a la parrilla, con su guarnición.","Refuerza el video del día."],
+ ["S9","2026-12-24","Un plato · Picaña americana","picana.jpg","Picaña americana","300 gr, a la parrilla, con su guarnición.","Refuerza el video del día."],
  ["S10","2027-01-07","Un plato · Pepper steak","pepper.jpg","Pepper steak","Bife ancho nacional de 400 gr, salsa de pimienta y puré cremoso.","Refuerza el video del día."],
  ["S11","2027-01-12","Un plato · Carne braseada en vino tinto","braseada.jpg","Carne braseada en vino tinto","Ocho horas de cocción.","Refuerza el video del día."],
  ["S12","2026-12-29","Un plato · Tallarín saltado","tallarin.jpg","Tallarín saltado","Con lomo fino en cubos grandes, al wok.","Refuerza el video del día."]
@@ -331,26 +260,39 @@ const $=id=>document.getElementById(id);
 const im=f=>`img/${f}`;
 
 // videos, en orden de publicación
-const orden=Object.keys(FV);
-$("videos").innerHTML=orden.map(c=>{const v=vid.find(x=>x[0]===c);
- const g=v[5].map(x=>{const p=x.split("|");return p[0]==="d"?`<li class="d"><b class="who">${p[1]}</b><span>${p[2]}</span></li>`:`<li class="${p[0]==="v"?"vo":"a"}">${p[1]}</li>`}).join("");
- const extra=v[2]==="Llamada"?`<video controls preload="none" poster="img/llamada-2.jpg" src="img/modelo-llamada.mp4"></video><p class="dato">Modelo armado con tomas del primer rodaje y voces de prueba: se ven los platos mientras se escucha la llamada. Las voces finales son de personas reales y el texto es el de esta página.</p>`:
-  v[2]==="Pantalla dividida"?`<p class="dato">Así se verá: arriba, la preparación y el servido; abajo, la persona que lo come.</p>`:"";
- return `<section class="pg" id="${c}">${izq(FV[c],c)}<div class="der">
-  <div class="tags"><span class="tag v">Video de marca</span><span class="tag f">${v[2]}</span></div>
-  <h1>${v[3]}</h1>
-  <p class="obj"><b>Objetivo:</b> ${v[4]}</p>
+const orden=VIDEOS.map(v=>v.cod);
+const esc=t=>t.replace(/\[(confirmar[^\]]*)\]/g,'<span style="color:var(--rojo)">[$1]</span>');
+const dice=x=>{if(!x)return "";const p=x.split("|");
+ if(p[0]==="s")return `<span class="k">Se escucha</span>${p[1]}`;
+ if(p[0]==="v")return `<span class="k r">Se dice · ${p[1]}</span><span class="q">«${esc(p[2])}»</span>`;
+ return `<span class="k r">Se dice · ${p[1]}</span><span class="q">${p[2].startsWith("(")?esc(p[2]):"«"+esc(p[2])+"»"}</span>`};
+const tk=k=>{const t=TICKETS[k];return t.tipo==="orden"?
+ `<div class="tk"><div class="lg2">BEEF TALLER</div><div class="sub">COCINA ABIERTA</div><hr><div>ORDEN #0__</div><hr>${t.lineas.map(l=>`<div>${l.replace(/^  /,"&nbsp;&nbsp;· ")}</div>`).join("")}<hr><div class="c">*** EN PREPARACIÓN ***</div></div>`:
+ `<div class="tk"><div class="lg2">BEEF TALLER</div><div class="sub">COCINA ABIERTA</div><hr>${t.lineas.map(l=>`<div class="big">${l}</div>`).join("")}<hr><div class="c">Jr. Manuel Irribarren 571<br>Surquillo</div><div class="c" style="margin-top:6px">Martes a domingo<br>12:00 m a 10:00 pm</div><hr><div class="c">${t.pie}</div><div class="c" style="margin-top:6px">@beeftaller</div></div>`};
+const mini=(r,c)=>r==="apertura"?`<img src="img/t/apertura-${c}.jpg" alt="Apertura con el logo">`:
+ r==="nueva"?`<div class="nv">Toma nueva</div>`:r==="outro"?`<div class="nv ou">Outro</div>`:
+ r.startsWith("ticket:")?`<div class="nv tk">Ticket</div>`:r.startsWith("foto:")?`<img src="img/${r.slice(5)}" alt="">`:`<img src="img/t/${r.replace("/","-")}.jpg" alt="">`;
+$("videos").innerHTML=VIDEOS.map(v=>{const c=v.cod;
+ const extra=v.formato==="Llamada"?`<video controls preload="none" poster="img/llamada-2.jpg" src="img/modelo-llamada.mp4"></video><p class="dato">Modelo armado con tomas del primer rodaje y voces de prueba, solo para que se entienda el formato. El texto es el de esta página.</p>`:"";
+ const filas=v.tomas.map((t,i)=>`<tr><td class="n">${i+1}</td><td class="f">${mini(t[0],c)}</td><td class="ve"><span class="k">Se ve</span>${esc(t[1])}${i===0?`<br><span style="color:var(--ink2);font-size:14px">${APERTURA}</span>`:""}</td><td>${dice(t[2])}</td></tr>`).join("");
+ return `<section class="pg" id="${c}">${izq(v.fecha,c)}<div class="der">
+  <div class="tags"><span class="tag v">Video de marca</span><span class="tag f">${v.formato}</span></div>
+  <h1>${v.titulo}</h1>
+  <p class="obj"><b>Objetivo:</b> ${v.objetivo}</p>${v.nota?`<p class="obj" style="margin-top:8px"><b>Cómo se graba:</b> ${v.nota}</p>`:""}
   <h2>Referencias</h2><div class="refs"><div class="tri" style="margin-top:0">${[1,2,3].map(i=>`<img src="img/${c}-${i}.jpg" alt="Referencia ${i} de ${c}">`).join("")}</div>${extra?`<div class="vref">${extra}</div>`:""}</div>
-  ${c==="V1"?`<h2>Foto de referencia del plato</h2><img src="img/pollo.jpg" alt="Filete de pechuga a la parrilla" style="width:260px;border-radius:6px">`:`<h2>Toma por toma</h2><div style="overflow-x:auto;margin-top:6px"><img src="img/tira-${c}.jpg" alt="Tomas de referencia de ${c}, una por toma" style="width:100%;min-width:760px;max-width:1040px"></div>`}
-  <h2>Guion</h2><ol class="g" style="max-width:760px">${g}</ol>
+  <h2>Toma por toma</h2><p class="dato" style="margin-top:0">Las imágenes son tomas del primer rodaje que muestran el encuadre; se vuelven a grabar en la sesión.</p>
+  <table class="tt">${filas}</table>
+  ${v.tickets?`<h2>Los dos tickets de este video</h2><p class="obj">Sugerencia: imprimirlos antes de la sesión, en papel de ticket de 80 mm o en papel bond recortado.</p><div class="tks">${v.tickets.map(tk).join("")}</div>`:""}
  </div></section>`}).join("");
+$("ig").innerHTML=REFERENCIAS.map(r=>`<div><h3 style="font-family:'League Gothic';font-weight:400;text-transform:uppercase;font-size:28px">${r[3]}</h3><p class="dato" style="margin:2px 0 10px">${r[4]}</p><iframe src="https://www.instagram.com/${r[2]}/${r[1]}/embed/" loading="lazy" title="${r[3]}" style="background:#111 url(img/ig-${r[1]}.jpg) center/cover no-repeat"></iframe><p class="dato"><a href="${r[0]}" target="_blank" rel="noopener">Ver en Instagram</a></p></div>`).join("");
+$("ind").innerHTML=INDICACIONES.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
 
 const boc=(cls,f,t,s,pie)=>`<div class="boc ${cls}"><img src="${im(f)}" alt=""><span class="mk">BEEF TALLER</span><div class="tx"><b>${t}</b>${s?`<span>${s}</span>`:""}</div></div>`;
 $("posts").innerHTML=posts.map(p=>`<section class="pg" id="${p[0]}">${izq(p[1],p[0])}<div class="der">
  <div class="tags"><span class="tag">Post de marca</span><span class="tag f">${p[2]}</span></div>
  <h1>${p[3]}</h1><p class="obj"><b>Objetivo:</b> ${p[8]}</p>
  <div class="cols"><div><h2>Texto de la pieza</h2><div class="txt">${p[7].map(x=>`<p>${x}</p>`).join("")}</div></div>
- <div><h2>Boceto de referencia</h2>${boc("b45",p[4],p[5],p[6])}<p class="dato">La foto final es de la sesión nueva.</p></div></div></div></section>`).join("");
+ <div><h2>Boceto de referencia</h2>${boc("b45"+(p[2]==="Imagen"?" bn":""),p[4],p[5],p[6])}<p class="dato">La foto final es de la sesión nueva.</p></div></div></div></section>`).join("");
 
 $("stories").innerHTML=st.map(s=>`<section class="pg" id="${s[0]}">${izq(s[1],s[0])}<div class="der">
  <div class="tags"><span class="tag s">Story</span><span class="tag f">Informativa</span></div>
@@ -380,7 +322,7 @@ $("promos").innerHTML=promos.map((p,i)=>{const nom=i<3?"Corte para dos":"Para do
 // calendario: lunes 14-dic-2026 a domingo 17-ene-2027
 const ev={};const add=(k,t,c,h)=>{(ev[k]=ev[k]||[]).push([t,c,h])};
 ["2026-12-15","2026-12-16","2026-12-17","2026-12-18"].forEach(k=>add(k,"Piezas del Sprint 1","ya","s1"));
-orden.forEach(c=>{const v=vid.find(x=>x[0]===c);add(FV[c],c+" · "+v[3],"vd",c)});
+VIDEOS.forEach(v=>add(v.fecha,v.cod+" · "+v.titulo,"vd",v.cod));
 posts.forEach(p=>add(p[1],p[0]+" · "+p[3],"po",p[0]));
 st.forEach(s=>add(s[1],s[0]+" · "+s[2].replace("Un plato · ",""),"sy",s[0]));
 ["2026-12-21","2026-12-28","2027-01-04","2027-01-11"].forEach(k=>add(k,"Hoy descansamos","ds","SL"));
